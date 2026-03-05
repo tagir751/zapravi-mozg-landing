@@ -1,228 +1,73 @@
-# КРАТКИЙ ИНТЕНСИВ "ЗАПРАВЬ МОЗГ"
+# React + TypeScript + Vite
 
-## 📋 НОВЫЙ ОФФЕР
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-**Слоган**: "Заправь мозг: ИИ как твой личный университет"  
-**Подслоган**: "2 встречи по 3 часа — и ты учишься в 10 раз быстрее"
+Currently, two official plugins are available:
 
-### Ключевая выгода
-ИИ = твое персональное образование по любой теме, привязанное к твоим задачам прямо сейчас. За выходные получаешь навык, на который раньше потратил бы месяцы.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-### Целевая аудитория
-Взрослые 25-45 лет (родители), которые:
-- Хотят быстро освоить новые навыки
-- Устали от долгих курсов без практики  
-- Понимают, что ИИ нужно использовать правильно
-- Готовы потратить выходные на себя
+## React Compiler
 
----
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## 🎯 СТРУКТУРА ИНТЕНСИВА
+## Expanding the ESLint configuration
 
-### Встреча 1: "Сборка мозга" (3 часа)
-**Результат**: персональная система самообучения через ИИ
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-**Блок 1: От хаоса к структуре (60 мин)**
-- PCAM — твоя формула для любой задачи
-- Практика: разбираем реальную проблему участника
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-**Блок 2: ИИ как персональный тренер (90 мин)**  
-- 5 типов запросов, которые меняют все
-- Создаем твой первый "курс" через ИИ за 30 минут
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-**Блок 3: Система на каждый день (30 мин)**
-- Настройка личной системы обучения
-- Домашка: изучить 1 тему за неделю
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
 
-### Встреча 2: "Прокачка результатов" (3 часа)
-**Результат**: готовые навыки + план развития на месяц
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-**Блок 1: Разбор домашек (45 мин)**
-- Что получилось, что не сработало
-- Коррекция персональных систем
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-**Блок 2: Продвинутые техники (90 мин)**
-- Создание ИИ-помощников под задачи
-- Автоматизация обучения
-
-**Блок 3: Семейный модуль (45 мин)**
-- Как учить детей через ИИ безопасно
-- Готовые алгоритмы для домашек
-- Анонс детского курса (мягко)
-
----
-
-## 📱 ЛЕНДИНГ (КРАТКИЙ ФОРМАТ)
-
-### Герой
-**H1**: Заправь мозг: ИИ как твой личный университет  
-**Подзаголовок**: 2 встречи по 3 часа — и ты учишься в 10 раз быстрее  
-**CTA**: Записаться на интенсив
-
-### Проблема  
-**H2**: Обучение сломалось
-- Курсы длятся месяцами, а результат нужен сейчас
-- ИИ есть у всех, но никто не умеет учиться через него  
-- Информации много, системы нет
-
-### Решение
-**H2**: ИИ = твое персональное образование  
-За выходные получаешь:
-- Систему быстрого освоения любых навыков
-- Персональные ИИ-курсы под твои задачи
-- Методы, которые экономят месяцы обучения
-
-### Программа
-**H2**: 2 встречи = новая жизнь
-- **Встреча 1**: Строим систему самообучения через ИИ
-- **Встреча 2**: Прокачиваем результаты + семейный модуль  
-- **Бонус**: Готовые алгоритмы для обучения детей
-
-### Результаты
-**H2**: Что получаешь
-- Учишься в 10 раз быстрее  
-- Осваиваешь любые навыки за недели, не месяцы
-- Система работает всю жизнь
-- Детей учишь правильно с первого дня
-
-### О детском курсе (мягко)
-**H2**: Что дальше  
-Сейчас разрабатывается курс для детей 8-14 лет "ИИ без гаджетов". Ты сможешь передать детям то, что изучишь сам, в игровом формате с первого дня.
-
-### Формат
-- **Когда**: выходные, 2 дня по 3 часа
-- **Где**: Феодосия, уютное пространство  
-- **Сколько**: до 12 человек
-- **Цена**: 4900₽ за 2 дня  
-- **Гарантия**: полный возврат после 1-й встречи
-
-### FAQ
-**Что если не знаю ИИ?** — Научим с нуля за первые 30 минут  
-**Что если нет времени?** — Система работает 15 минут в день  
-**Подойдет ли моя сфера?** — Метод работает в любой области
-
-### CTA
-**Записаться на интенсив**  
-Места ограничены: 12 человек  
-Следующий поток: [дата]
-
----
-
-## 🎯 ПРОМПТ ДЛЯ ADAPTIVE.AI
-
-Create a modern, clean, conversion-focused one-page website in Russian for an adult learning intensive in Feodosia, Crimea. The page must be mobile-first responsive with consistent container width (max-width: 720px desktop, 92% mobile), single-column layout, and minimal content blocks. Focus on brevity and clear value proposition.
-
-**Design requirements:**
-- Container: max-width: 720px desktop, 92vw mobile, centered
-- Typography: H1 32px desktop/26px mobile, H2 24px/20px, body 18px/16px, line-height 1.5
-- Sections: 40px padding desktop, 28px mobile  
-- Buttons: full-width mobile, max-width 280px desktop, prominent blue CTA
-- No animations, clean minimalist design with plenty of white space
-
-**Content structure (use exactly this Russian copy):**
-
-**[Hero Section]**
-H1: Заправь мозг: ИИ как твой личный университет
-Subheading: 2 встречи по 3 часа — и ты учишься в 10 раз быстрее
-Paragraph: За выходные получаешь персональное образование по любой теме, привязанное к твоим задачам. ИИ становится твоим тренером, который знает именно то, что нужно тебе.
-Primary CTA: Записаться на интенсив
-Note: Феодосия • До 12 человек • Выходные
-
-**[Problem]**  
-H2: Обучение сломалось
-Bullets:
-- Курсы тянутся месяцами, результат нужен сейчас
-- ИИ у всех есть, правильно использовать не умеют
-- Информации много, системы обучения нет
-
-**[Solution]**
-H2: ИИ = персональное образование  
-Paragraph: Получаешь систему, которая работает всю жизнь. Любой навык осваиваешь за недели, а не месяцы.
-Bullets:  
-- Персональные ИИ-курсы под твои задачи
-- Система быстрого освоения любых тем  
-- Методы экономят месяцы обучения
-
-**[Program]**
-H2: 2 встречи = новая система
-Bullets:
-- Встреча 1: Строим персональную систему самообучения через ИИ
-- Встреча 2: Прокачиваем результаты + семейный модуль  
-- Домашка: осваиваешь новый навык за неделю
-
-**[Results]**
-H2: Что получаешь
-Bullets:
-- Учишься в 10 раз быстрее по любой теме
-- Система работает всю жизнь  
-- Экономишь месяцы на освоении навыков
-- Готовые методы для обучения детей
-
-**[Kids teaser]**
-H2: Для семьи  
-Paragraph: В разработке: курс "ИИ без гаджетов" для детей 8-14 лет. Сможешь передать детям то, что изучишь сам, в игровом формате.
-
-**[Format]**
-H2: Формат и стоимость  
-Bullets:
-- 2 дня по 3 часа, выходные
-- До 12 человек, Феодосия  
-- 4900₽ за весь интенсив
-- Гарантия: возврат после 1-й встречи
-
-**[FAQ]**
-H2: Вопросы
-Q1: Что если не знаю ИИ?
-A1: Научим с нуля за первые 30 минут.
-Q2: Нет времени на практику?
-A2: Система работает 15 минут в день.
-Q3: Подойдет моя сфера?
-A3: Метод универсальный.
-
-**[Final CTA]**
-H2: Начни учиться по-новому  
-Primary CTA: Записаться на интенсив
-Note: Места ограничены • Следующий поток: [дата] • 12 человек максимум
-
-**[Footer]**
-Организатор: Тагир • Методика TAGIR  
-Феодосия • [контакт]
-
-**Technical requirements:**
-- Remove top accordion navigation completely  
-- Hide platform UI (Home/Public/Settings/Share)
-- Single container for ALL sections, no nested containers  
-- Stack all content vertically, no multi-column layouts
-- Ensure no horizontal scroll at 320px width
-- Primary CTA must be visible above the fold and repeated at bottom
-- Clean, minimal design with focus on readability and conversion
-
-**Testing checklist:**
-- Verify container consistency across all sections
-- Check button responsiveness and visibility  
-- Confirm no text overflow on mobile
-- Ensure proper heading hierarchy (one H1, then H2)
-- Verify CTA buttons are easily tappable on mobile
-
-Generate a clean, conversion-focused landing page that prioritizes clarity and brevity over lengthy explanations.
-
----
-
-## 📝 КЛЮЧЕВЫЕ ИЗМЕНЕНИЯ
-
-### От детского к взрослому
-- **Фокус на самообразование**: ИИ как персональный университет [file:3]
-- **Конкретная выгода**: учиться в 10 раз быстрее  
-- **Системность**: метод на всю жизнь, не разовые навыки
-
-### Краткость vs подробность
-- Убрал 70% текста с первой версии  
-- Каждый блок — максимум 3 пункта
-- Ясная структура: проблема → решение → программа → результат → формат
-
-### Мягкая интеграция детского курса
-- Не главная тема, а логичное продолжение  
-- "В разработке" — снижает давление
-- "Сможешь передать детям" — мотивирующий мостик
-
-Готов к запуску или нужны корректировки?
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
